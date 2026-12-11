@@ -1,14 +1,39 @@
-# DialecticServer
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dialectic-title-dark.png">
+    <img src="assets/readme/dialectic-title-light.png" alt="DIALECTIC" height="96">
+  </picture>
+</p>
 
-DialecticServer is the Fallout: New Vegas backend for Dialectic.
+<p align="center"><b>AI Framework for Fallout: New Vegas.</b><br>Server and dashboard</p>
+
+## Looking for Dialectic?
+
+**Go to the [Dialectic repository](https://github.com/Dwemer-Dynamics/Dialectic).** It has the mod download and the full setup steps.
+
+<p align="center">
+  <a href="https://github.com/Dwemer-Dynamics/Dialectic"><img src="https://img.shields.io/badge/Get%20Dialectic-Fallout%3A%20New%20Vegas%20mod-d98f40?style=for-the-badge" alt="Get Dialectic"></a>
+</p>
+
+You don't need to download this repository. DwemerDistro installs, updates and runs DialecticServer for you.
+
+## Help
+
+- [Install guide](https://dwemerdynamics.com/dialectic/installation/) and [FAQ](https://dwemerdynamics.com/dialectic/faq/)
+- Ask in [Discord](https://discord.gg/NDn9qud2ug)
+
+<details>
+<summary><b>For developers</b></summary>
 
 For AI assistants and coding agents, start with [AGENTS.md](AGENTS.md),
 [the runtime and custom-plugin guide](docs/agent-guide.md), and
 [development setup](docs/building.md). Keep these files with installed servers.
 
+DialecticServer is the Fallout: New Vegas backend for Dialectic.
+
 This server owns the Fallout: New Vegas runtime, UI, database schema, prompts, and connector configuration used by the Dialectic xNVSE plugin.
 
-## Current State
+### Current State
 
 - `main.php` is the JSON endpoint used by the FNV/xNVSE plugin.
 - Runtime game events are stored in Dialectic's `eventlog` and related Fallout-specific context tables.
@@ -17,7 +42,7 @@ This server owns the Fallout: New Vegas runtime, UI, database schema, prompts, a
 - Vision connector support is currently disabled.
 - The dev server uses port `8085`.
 
-## Run Locally
+### Run Locally
 
 From this directory:
 
@@ -39,7 +64,7 @@ The UI is available at:
 http://127.0.0.1:8085/DialecticServer/ui/index.php
 ```
 
-## Quickstart
+### Quickstart
 
 After DialecticServer and its database are running, open:
 
@@ -60,7 +85,7 @@ the settings needed for a first in-game response:
 The player name is detected from Fallout: New Vegas and is not entered manually.
 Advanced connector configuration remains available from the Configuration Hub.
 
-## Database
+### Database
 
 DialecticServer uses its own PostgreSQL database named `dialectic` on the local WSL PostgreSQL service.
 
@@ -100,7 +125,7 @@ The migration creates a safety dump and a disconnected rollback database,
 restores into a UTF-8 database, and compares every application table row count
 before replacing the active database.
 
-## Release Audit
+### Release Audit
 
 Validate the tracked server tree before publishing a release:
 
@@ -120,14 +145,14 @@ composer install
 ./vendor/bin/phpunit
 ```
 
-## Development Flow
+### Development Flow
 
 Changes move through `feature/* -> unstable -> dev -> dialectic`. Open normal
 pull requests against `unstable`; promotion pull requests move tested changes
 from `unstable` to `dev`, then from `dev` to the default release branch
 `dialectic`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full policy.
 
-## Planning Docs
+### Planning Docs
 
 - [JSON data transfer audit](docs/json-data-transfer-audit.md)
 
@@ -135,3 +160,11 @@ from `unstable` to `dev`, then from `dev` to the default release branch
 
 Biography imports and exports accept an optional `tts_filter_preset` column. Choose a trusted preset from the biography editor's Voice Filter list; custom audio filter expressions are not accepted. The preset seeds newly created NPCs only and does not overwrite existing NPC choices. Use `none` to disable filtering explicitly. Older imports without the column preserve saved presets.
 Append the column after refid (column 16) in biography CSV files. An explicitly blank value is treated as none.
+
+</details>
+
+## License
+
+See [LICENSE](LICENSE).
+
+<p align="center"><a href="https://dwemerdynamics.com"><sub>A Dwemer Dynamics project</sub></a></p>
