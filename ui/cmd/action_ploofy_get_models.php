@@ -37,9 +37,15 @@ if (!is_string($apiBadgeId) || !preg_match('/^[1-9][0-9]{0,9}$/', $apiBadgeId)) 
     ploofyModelsFail(400, 'Please select an API Key first.');
 }
 
-$apiBadge = new ApiBadge();
-$badgeRow = $apiBadge->getById((int)$apiBadgeId);
-$apiKey = is_array($badgeRow) ? trim((string)($badgeRow['api_key'] ?? '')) : '';
+// Fixed endpoint: never accept a client-supplied URL.
+$modelsUrl = 'https://ploofy.ai/llm/v1/models';
+
+// Legacy badges use their stored key; assigned shared keys resolve only for Ploofy's origin.
+try {
+    $apiKey = trim((new ApiBadge())->getSecretForEndpoint((int)$apiBadgeId, 'llm', $modelsUrl));
+} catch (Throwable $e) {
+    ploofyModelsFail(502, 'The assigned shared API Key could not be used for Ploofy.');
+}
 if ($apiKey === '') {
     ploofyModelsFail(404, 'The selected API Key was not found or is empty. Add your Ploofy key in API Keys.');
 }
@@ -47,10 +53,9 @@ if (preg_match('/[\r\n]/', $apiKey)) {
     ploofyModelsFail(400, 'The selected API Key is not valid.');
 }
 
-// Fixed endpoint: never accept a client-supplied URL.
 $maxBytes = 1048576;
 $body = '';
-$ch = curl_init('https://ploofy.ai/llm/v1/models');
+$ch = curl_init($modelsUrl);
 curl_setopt_array($ch, [
     CURLOPT_HTTPGET => true,
     CURLOPT_HTTPHEADER => ['Accept: application/json', 'Authorization: Bearer ' . $apiKey],
