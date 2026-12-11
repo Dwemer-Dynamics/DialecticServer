@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><b>AI Framework for Fallout: New Vegas.</b><br>Server and dashboard</p>
+<p align="center"><b>AI Framework for Fallout: New Vegas and Tale of Two Wastelands.</b><br>Server and dashboard</p>
 
 ## Looking for Dialectic?
 
