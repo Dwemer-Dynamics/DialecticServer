@@ -7,12 +7,12 @@
 
 <p align="center"><b>AI Framework for Fallout: New Vegas and Tale of Two Wastelands.</b><br>Server and dashboard</p>
 
-## Looking for Dialectic?
+## Looking for DIALECTIC?
 
-**Go to the [Dialectic repository](https://github.com/Dwemer-Dynamics/Dialectic).** It has the mod download and the full setup steps.
+**Go to the [DIALECTIC repository](https://github.com/Dwemer-Dynamics/Dialectic).** It has the mod download and the full setup steps.
 
 <p align="center">
-  <a href="https://github.com/Dwemer-Dynamics/Dialectic"><img src="https://img.shields.io/badge/Get%20Dialectic-Fallout%3A%20New%20Vegas%20mod-d98f40?style=for-the-badge" alt="Get Dialectic"></a>
+  <a href="https://github.com/Dwemer-Dynamics/Dialectic"><img src="https://img.shields.io/badge/Get%20DIALECTIC-Fallout%3A%20New%20Vegas%20mod-d98f40?style=for-the-badge" alt="Get DIALECTIC"></a>
 </p>
 
 You don't need to download this repository. DwemerDistro installs, updates and runs DialecticServer for you.
