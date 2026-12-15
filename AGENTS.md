@@ -23,7 +23,7 @@ Read [the runtime and extension guide](docs/agent-guide.md) and
 
 - The server owns its debugging and mod data tools. The Control Panel embeds only server pages with `?embed=1`: Server Logs (`ui/tests/apache2err.php`), Playthrough Management (`ui/playthrough_manager.php`) and Database (`ui/database_manager.php`). Do not point these tabs back at Dwemer-Dashboard pages.
 - Server Logs reads a fixed list of files in this server's `log/` directory. Never accept a filesystem path from the browser.
-- Database covers the DIALECTIC database only (version entries, pgAdmin link). Full backups, restores and maintenance stay in the Distro Database Manager.
+- Database covers the DIALECTIC database only (version entries, pgAdmin link).
 - Keep the `DWEMER_STORAGE_FRAGMENT` and `DWEMER_STORAGE_ACTIONS_ONLY` paths in `ui/playthrough_manager.php`; older dashboards still include it that way.
 
 ## Playthrough Saves

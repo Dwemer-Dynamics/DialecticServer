@@ -201,7 +201,6 @@ if (!$isEmbed) {
 <section class="dbm-card">
  <h2>Advanced tools</h2>
  <p><a class="button" href="<?php echo h($distroPrefix); ?>/pgAdmin/" target="_blank" rel="noopener">Open pgAdmin</a></p>
- <p>For full database backups, restores and maintenance, use the <a href="<?php echo h($distroPrefix); ?>/Dwemer-Dashboard/data_manager.php" target="_top">Distro Database Manager</a>.</p>
 </section>
 </main></body></html>
 <?php
