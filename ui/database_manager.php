@@ -1,8 +1,7 @@
 <?php
 
 // DIALECTIC Database tools for this server's own database: list and reset
-// database version entries. Full backups and restores stay in the Distro
-// Database Manager on the dashboard.
+// database version entries.
 
 require_once(__DIR__ . DIRECTORY_SEPARATOR . "profile_loader.php");
 require_once(dirname(__DIR__) . DIRECTORY_SEPARATOR . "lib" . DIRECTORY_SEPARATOR . "db_connection_settings.php");
