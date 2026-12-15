@@ -969,7 +969,7 @@ if (!$isEmbed) {
     <!-- Receives the launcher diagnostic report download so the page never navigates away. -->
     <iframe name="diagnosticsDownloadFrame" title="Launcher diagnostics download target" tabindex="-1" aria-hidden="true" hidden></iframe>
 </main>
-<script src="<?= h($webRoot) ?>/ui/js/server_logs.js?v=<?= (int)@filemtime($uiDir . 'js' . DIRECTORY_SEPARATOR . 'server_logs.js') ?>" data-log-panel-url="<?= h(strval($_SERVER['PHP_SELF'] ?? 'apache2err.php')) ?>"></script>
+<script src="<?= h($webRoot) ?>/ui/js/server_logs.js?v=<?= (int)@filemtime($uiDir . 'js' . DIRECTORY_SEPARATOR . 'server_logs.js') ?>" data-log-panel-url="<?= h(strval($_SERVER['SCRIPT_NAME'] ?? 'apache2err.php')) ?>"></script>
 </body>
 </html>
 <?php
