@@ -18,26 +18,6 @@ $uiPos = strpos($scriptPath, '/ui/');
 if ($uiPos !== false) { $webRoot = substr($scriptPath, 0, $uiPos); } else { $webRoot = ''; }
 if ($webRoot == '/') $webRoot = '';
 $webRoot = rtrim($webRoot, '/');
-$distroDashboardRoot = preg_replace('#/DialecticServer$#', '/Dwemer-Dashboard', $webRoot);
-if (!is_string($distroDashboardRoot) || trim($distroDashboardRoot) === '' || $distroDashboardRoot === $webRoot) {
- $distroDashboardRoot = '/Dwemer-Dashboard';
-}
-$distroDebuggerDialecticEmbedUrl = rtrim($distroDashboardRoot, '/') . '/distro_debugger.php?embed=1&tab=dialectic';
-$distroDatabaseManagerUrl = rtrim($distroDashboardRoot, '/') . '/database_manager.php?server=DialecticServer&embed=1';
-
-// One entry point: playthroughs, storage and database tools now share a single page.
-$distroDataManagerFile = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'Dwemer-Dashboard'
- . DIRECTORY_SEPARATOR . 'data_manager.php';
-$distroDataManagerAvailable = is_file($distroDataManagerFile) && is_file(dirname($distroDataManagerFile) . '/lib/storage_fragment.php');
-$storageTabLabel = 'Playthrough Management';
-$storageEmbedUrl = $distroDataManagerAvailable
- ? rtrim($distroDashboardRoot, '/') . '/data_manager.php?mod=dialectic&view=manage'
- : $webRoot . '/ui/playthrough_manager.php?embed=1';
-$storageEmbedTitle = $distroDataManagerAvailable
- ? 'DIALECTIC playthroughs, storage and database tools'
- : 'DIALECTIC Playthrough Manager';
-// Without the shared page installed, the legacy database tools keep their own tab.
-$legacyDbmgrEmbedUrl = $distroDataManagerAvailable ? null : $distroDatabaseManagerUrl;
 
 $TITLE = "Control Panel";
 $BODY_CLASS = 'hub-page dialectic-hub-flow';
@@ -157,11 +137,11 @@ main { padding-top: 80px; padding-left: 10px; padding-right: 10px; }
 <button class="tab-button" data-tab="responses" data-category="monitoring"><span class="tab-icon" aria-hidden="true">&#x1F4AC;</span><span class="tab-label">Response Queue</span></button>
 </div></section>
 <section class="tab-group" data-category="data-tools"><div class="tab-group-label">Data &amp; Tools</div><div class="tab-buttons" role="tablist" aria-label="Data and tools pages">
-<button class="tab-button" data-tab="storage" data-category="data-tools"><span class="tab-icon" aria-hidden="true">&#x1F5C4;&#xFE0F;</span><span class="tab-label"><?php echo htmlspecialchars($storageTabLabel, ENT_QUOTES, 'UTF-8'); ?></span></button>
+<button class="tab-button" data-tab="storage" data-category="data-tools"><span class="tab-icon" aria-hidden="true">&#x1F5C4;&#xFE0F;</span><span class="tab-label">Playthrough Management</span></button>
 <button class="tab-button" data-tab="cache" data-category="data-tools"><span class="tab-icon" aria-hidden="true">&#x1F3BC;</span><span class="tab-label">Audio &amp; Image Cache</span></button>
-<?php if ($legacyDbmgrEmbedUrl !== null): ?><button class="tab-button" data-tab="dbmgr" data-category="data-tools"><span class="tab-icon" aria-hidden="true">&#x1F5C3;&#xFE0F;</span><span class="tab-label">Database Manager</span></button><?php endif; ?>
+<button class="tab-button" data-tab="dbmgr" data-category="data-tools"><span class="tab-icon" aria-hidden="true">&#x1F5C3;&#xFE0F;</span><span class="tab-label">Database</span></button>
 </div></section>
-</div></div><div id="srvlogs" class="tab-content active"><div class="embed-wrap"><iframe class="embed" loading="eager" src="<?php echo htmlspecialchars($distroDebuggerDialecticEmbedUrl, ENT_QUOTES, 'UTF-8'); ?>"></iframe></div></div><div id="cache" class="tab-content"><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" data-src="<?php echo $webRoot; ?>/soundcache/"></iframe></div></div><div id="requests" class="tab-content"><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" data-src="<?php echo $webRoot; ?>/ui/request_logs.php?embed=1"></iframe></div></div><div id="worldknowledgeaudit" class="tab-content"><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" data-src="<?php echo $webRoot; ?>/ui/worldknowledge_audit.php?embed=1"></iframe></div></div><div id="audit" class="tab-content"><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" data-src="<?php echo $webRoot; ?>/ui/audit.php?embed=1"></iframe></div></div><div id="responses" class="tab-content"><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" data-src="<?php echo $webRoot; ?>/ui/index.php?table=responselog&embed=1"></iframe></div></div><div id="rellogs" class="tab-content"><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" data-src="<?php echo $webRoot; ?>/ui/relationship_logs.php?embed=1"></iframe></div></div><div id="storage" class="tab-content"><?php if ($distroDataManagerAvailable) include __DIR__ . '/tmpl/playthrough_auto_switch.php'; ?><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" title="<?php echo htmlspecialchars($storageEmbedTitle, ENT_QUOTES, 'UTF-8'); ?>" data-src="<?php echo htmlspecialchars($storageEmbedUrl, ENT_QUOTES, 'UTF-8'); ?>"></iframe></div></div><?php if ($legacyDbmgrEmbedUrl !== null): ?><div id="dbmgr" class="tab-content"><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" title="DIALECTIC Database Manager" data-src="<?php echo htmlspecialchars($legacyDbmgrEmbedUrl, ENT_QUOTES, 'UTF-8'); ?>"></iframe></div></div><?php endif; ?></main><script>
+</div></div><div id="srvlogs" class="tab-content active"><div class="embed-wrap"><iframe class="embed" loading="eager" title="DIALECTIC Server Logs" src="<?php echo $webRoot; ?>/ui/tests/apache2err.php?embed=1"></iframe></div></div><div id="cache" class="tab-content"><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" data-src="<?php echo $webRoot; ?>/soundcache/"></iframe></div></div><div id="requests" class="tab-content"><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" data-src="<?php echo $webRoot; ?>/ui/request_logs.php?embed=1"></iframe></div></div><div id="worldknowledgeaudit" class="tab-content"><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" data-src="<?php echo $webRoot; ?>/ui/worldknowledge_audit.php?embed=1"></iframe></div></div><div id="audit" class="tab-content"><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" data-src="<?php echo $webRoot; ?>/ui/audit.php?embed=1"></iframe></div></div><div id="responses" class="tab-content"><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" data-src="<?php echo $webRoot; ?>/ui/index.php?table=responselog&embed=1"></iframe></div></div><div id="rellogs" class="tab-content"><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" data-src="<?php echo $webRoot; ?>/ui/relationship_logs.php?embed=1"></iframe></div></div><div id="storage" class="tab-content"><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" title="DIALECTIC Playthrough Manager" data-src="<?php echo $webRoot; ?>/ui/playthrough_manager.php?embed=1"></iframe></div></div><div id="dbmgr" class="tab-content"><div class="embed-wrap"><iframe class="embed" loading="lazy" src="about:blank" title="DIALECTIC Database" data-src="<?php echo $webRoot; ?>/ui/database_manager.php?embed=1"></iframe></div></div></main><script>
 (function(){
  const buttons = document.querySelectorAll('.tab-button');
  const groups = document.querySelectorAll('.tab-group');
@@ -187,7 +167,7 @@ main { padding-top: 80px; padding-left: 10px; padding-right: 10px; }
  }
  buttons.forEach(b=> b.addEventListener('click', ()=> activate(b.dataset.tab)));
  // Retired tab ids stay valid as deep links.
- const TAB_ALIASES = {playthrough: 'storage', dbmgr: 'storage'};
+ const TAB_ALIASES = {playthrough: 'storage'};
  const qp = new URL(window.location).searchParams.get('tab');
  const target = (qp && !document.getElementById(qp)) ? TAB_ALIASES[qp] : qp;
  if (target && document.getElementById(target)) activate(target);
